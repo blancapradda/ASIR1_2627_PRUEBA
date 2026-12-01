@@ -1,0 +1,17 @@
+
+
+ARCHIVOS:
+- index.html: página principal
+- local.html: descripción del establecimiento y sus zonas
+- carta.html: bebidas y aperitivos
+- nochevieja.html: programa de la fiesta
+- reservas.html: formulario, precios y preguntas frecuentes
+- style.css: estilos comunes para todas las páginas
+
+
+NOTAS:
+- Se utiliza Bootstrap 5.3.3 mediante CDN.
+- Las fotografías y Google Fonts se cargan desde Internet.
+- Los precios, el establecimiento y el evento son ficticios.
+- El formulario es demostrativo y no envía reservas reales.
+
