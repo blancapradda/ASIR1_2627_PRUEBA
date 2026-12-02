@@ -44,6 +44,38 @@
  <div class="col-md-4"><p class="mb-1">31 de diciembre · 22:00 – 04:00</p><small>Celebración de fin de año</small></div>
  <div class="col-md-3 text-md-end"><a href="reservas.html">Reservas</a> · <a href="musica.html">Música</a></div>
 </div><hr><p class="text-center small mb-0">© 2026 GOLDEN LUXE · The Golden New Year</p></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="script.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function updateCountdown() {
+    const dEl = document.getElementById('cd-days');
+    const hEl = document.getElementById('cd-hours');
+    const mEl = document.getElementById('cd-mins');
+    const sEl = document.getElementById('cd-secs');
+
+    if (!dEl || !hEl || !mEl || !sEl) return;
+
+    const now = new Date();
+    let year = now.getFullYear();
+    let target = new Date(year, 11, 31, 22, 0, 0);
+    if (now >= target) {
+      target = new Date(year + 1, 11, 31, 22, 0, 0);
+    }
+
+    const diff = target - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / 1000 / 60) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    dEl.textContent = String(days).padStart(2, '0');
+    hEl.textContent = String(hours).padStart(2, '0');
+    mEl.textContent = String(mins).padStart(2, '0');
+    sEl.textContent = String(secs).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+});
+
 </body></html>
