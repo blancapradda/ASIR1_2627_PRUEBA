@@ -1,0 +1,336 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Documentación HTML y Bootstrap · GOLDEN LUXE</title><style>
+:root{--gold:#d8b45a;--gold2:#f4df9b;--dark:#100e0b;--cream:#f7f0df}
+*{box-sizing:border-box}body{margin:0;background:#100e0b;color:#eee5d2;font:16px/1.6 Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 22px 70px}h1,h2,h3{font-family:Georgia,serif;color:#f4df9b}
+h1{font-size:2.6rem;margin-bottom:.3rem}h2{margin-top:42px;border-bottom:1px solid #6c572d;padding-bottom:8px}
+a{color:#f4df9b}code{color:#f4df9b;background:#211b10;padding:2px 5px;border-radius:3px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17130d;border:1px solid #5d4b28;padding:18px;border-radius:6px;color:#e8dfce;font-size:12px;max-height:650px;overflow:auto}
+table{width:100%;border-collapse:collapse;margin:20px 0}th,td{border:1px solid #5d4b28;padding:10px;text-align:left;vertical-align:top}th{color:#f4df9b;background:#211b10}
+.intro{font-size:1.15rem;color:#c9bfa9}.notice{background:#211b10;border-left:4px solid #d8b45a;padding:16px;margin:20px 0}
+details{margin:12px 0;border:1px solid #5d4b28;border-radius:5px;background:#17130d}summary{cursor:pointer;padding:14px;color:#f4df9b;font-weight:bold}
+@media(max-width:700px){table{font-size:13px}td,th{padding:7px}main{padding:22px 14px}}
+</style></head><body><main><h1>Documentación técnica · GOLDEN LUXE</h1>
+<p class="intro">Guía de los elementos HTML y componentes Bootstrap 5 utilizados en la web. Incluye la finalidad de cada elemento, los enlaces oficiales a la documentación y el código completo de las seis páginas.</p>
+<div class="notice"><strong>Versión:</strong> Bootstrap 5.3.3 por CDN · HTML5 · CSS propio · JavaScript propio.<br><strong>Diseño:</strong> se conserva la identidad negra y dorada del proyecto original.</div>
+<h2>1. Estructura del proyecto</h2>
+<pre>GOLDEN_LUXE_Nochevieja/
+├── index.html
+├── local.html
+├── carta.html
+├── musica.html
+├── nochevieja.html
+├── reservas.html
+├── style.css
+├── assets/
+│   └── script.js
+└── musica/
+    └── LEEME.txt</pre>
+<h2>2. Componentes HTML y Bootstrap empleados</h2>
+<p>Bootstrap se carga desde su CDN en el <code>&lt;head&gt;</code> de cada página. El paquete JavaScript se carga al final del <code>&lt;body&gt;</code> para activar el menú desplegable y el acordeón.</p>
+<table><thead><tr><th>Elemento / clase</th><th>Para qué se utiliza en la web</th><th>Documentación oficial</th></tr></thead><tbody>
+<tr><td><code>container</code>, <code>container-fluid</code></td><td>Contienen y alinean el contenido con márgenes adaptables.</td><td><a href="https://getbootstrap.com/docs/5.3/layout/containers/">Containers</a></td></tr>
+<tr><td><code>row</code>, <code>col-*</code>, <code>g-*</code></td><td>Sistema de rejilla responsive para distribuir tarjetas, imágenes y columnas.</td><td><a href="https://getbootstrap.com/docs/5.3/layout/grid/">Grid</a></td></tr>
+<tr><td><code>navbar</code>, <code>navbar-expand-lg</code>, <code>navbar-toggler</code>, <code>collapse</code></td><td>Barra de navegación adaptable; en móvil se contrae en un botón.</td><td><a href="https://getbootstrap.com/docs/5.3/components/navbar/">Navbar</a></td></tr>
+<tr><td><code>btn</code>, <code>btn-sm</code></td><td>Botones y enlaces con apariencia de botón; se combinan con clases propias doradas.</td><td><a href="https://getbootstrap.com/docs/5.3/components/buttons/">Buttons</a></td></tr>
+<tr><td><code>card</code> (estructura visual propia)</td><td>Las tarjetas de contenido se construyen con contenedores y clases personalizadas para conservar el diseño.</td><td><a href="https://getbootstrap.com/docs/5.3/components/card/">Cards</a></td></tr>
+<tr><td><code>badge</code></td><td>Etiquetas pequeñas para identificar tipos de bebida y estilos musicales.</td><td><a href="https://getbootstrap.com/docs/5.3/components/badge/">Badges</a></td></tr>
+<tr><td><code>accordion</code>, <code>accordion-item</code>, <code>accordion-button</code>, <code>collapse</code></td><td>Preguntas frecuentes desplegables en la página de reservas.</td><td><a href="https://getbootstrap.com/docs/5.3/components/accordion/">Accordion</a></td></tr>
+<tr><td><code>form-control</code>, <code>form-select</code>, <code>form-check</code>, <code>form-label</code></td><td>Campos del formulario de solicitud y sus etiquetas.</td><td><a href="https://getbootstrap.com/docs/5.3/forms/overview/">Forms overview</a></td></tr>
+<tr><td><code>needs-validation</code>, <code>invalid-feedback</code>, <code>was-validated</code></td><td>Validación visual del formulario con las clases de validación de Bootstrap.</td><td><a href="https://getbootstrap.com/docs/5.3/forms/validation/">Form validation</a></td></tr>
+<tr><td><code>alert</code></td><td>Aviso destacado sobre alérgenos y confirmación de validación del formulario.</td><td><a href="https://getbootstrap.com/docs/5.3/components/alerts/">Alerts</a></td></tr>
+<tr><td><code>img-fluid</code>, <code>rounded-3</code>, <code>shadow</code></td><td>Imágenes que se adaptan al ancho del contenedor, con bordes redondeados y sombra.</td><td><a href="https://getbootstrap.com/docs/5.3/content/images/">Images</a> · <a href="https://getbootstrap.com/docs/5.3/utilities/borders/">Borders</a> · <a href="https://getbootstrap.com/docs/5.3/utilities/shadows/">Shadows</a></td></tr>
+<tr><td><code>d-flex</code>, <code>flex-wrap</code>, <code>justify-content-*</code>, <code>gap-*</code></td><td>Distribución flexible de botones, etiquetas y datos.</td><td><a href="https://getbootstrap.com/docs/5.3/utilities/flex/">Flex</a></td></tr>
+<tr><td><code>text-center</code>, <code>text-secondary</code>, <code>small</code></td><td>Utilidades de alineación y estilo tipográfico.</td><td><a href="https://getbootstrap.com/docs/5.3/utilities/text/">Text</a></td></tr>
+<tr><td><code>py-*</code>, <code>mt-*</code>, <code>mb-*</code>, <code>p-*</code></td><td>Espaciado consistente entre secciones y elementos.</td><td><a href="https://getbootstrap.com/docs/5.3/utilities/spacing/">Spacing</a></td></tr>
+<tr><td><code>visually-hidden</code> (patrón accesible aplicado mediante etiquetas y atributos)</td><td>Se añaden textos alternativos, etiquetas asociadas y atributos ARIA para facilitar el uso con tecnologías de asistencia.</td><td><a href="https://getbootstrap.com/docs/5.3/getting-started/accessibility/">Accessibility</a></td></tr>
+</tbody></table>
+<h3>Correspondencia rápida con W3Schools Bootstrap 5</h3>
+<p>También puedes repasar los mismos conceptos en los tutoriales de W3Schools facilitados como referencia:</p>
+<ul>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_navbar.php">Navbar</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_grid_basic.php">Grid básico y columnas</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_buttons.php">Buttons</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_cards.php">Cards</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_badges.php">Badges</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_forms.php">Forms</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_accordion.php">Accordion</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_images.php">Images</a></li>
+<li><a href="https://www.w3schools.com/bootstrap5/bootstrap_utilities.php">Utilities</a></li>
+</ul>
+<h2>3. Elementos HTML nativos utilizados</h2>
+<ul>
+<li><code>&lt;!doctype html&gt;</code>, <code>&lt;html lang="es"&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>: estructura del documento, idioma, codificación, adaptación móvil y título de pestaña.</li>
+<li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> (cuando corresponda), <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>: organización semántica del contenido.</li>
+<li><code>&lt;h1&gt;</code> a <code>&lt;h4&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;span&gt;</code>: títulos y texto.</li>
+<li><code>&lt;a href&gt;</code>: navegación entre las seis páginas.</li>
+<li><code>&lt;img src alt&gt;</code>: fotografías con texto alternativo descriptivo.</li>
+<li><code>&lt;form&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;option&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>: formulario de solicitud.</li>
+<li><code>data-bs-toggle</code>, <code>data-bs-target</code>, <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-label</code>, <code>role</code>: atributos para los componentes interactivos y accesibilidad.</li>
+</ul>
+<h2>4. JavaScript propio</h2>
+<p><strong>assets/script.js</strong> contiene dos funcionalidades que no son componentes de Bootstrap:</p>
+<ul><li>Cuenta atrás dinámica hasta el 31 de diciembre a las 22:00. Actualiza días, horas, minutos y segundos cada segundo.</li>
+<li>Validación del formulario en el navegador. Si los campos obligatorios son correctos, muestra un aviso. No envía datos a un servidor.</li></ul>
+<h2>5. Cómo abrir la web</h2>
+<ol><li>Descomprime el ZIP.</li><li>Abre la carpeta en Visual Studio Code.</li><li>Abre <code>index.html</code> con Live Server (recomendado) o directamente en el navegador.</li><li>Necesitas conexión a Internet para cargar Bootstrap CDN, Google Fonts y las fotografías remotas.</li></ol>
+<div class="notice"><strong>Nota técnica importante:</strong> el formulario está preparado y valida los campos en el navegador, pero para recibir reservas reales necesita conectarse a un backend o servicio de formularios. No se muestran tarifas ni datos de precios. La carta está compuesta por bebidas sin alcohol y aperitivos.</div>
+<h2>6. Código HTML completo de cada página</h2>
+<p>En los siguientes apartados se incluye el código íntegro de cada archivo HTML de la web. Los estilos comunes están en <code>style.css</code> y las funciones dinámicas en <code>assets/script.js</code>.</p>
+<details><summary>index.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;GOLDEN LUXE: celebración especial de Nochevieja con estética dorada y música indie.&quot;&gt;
+&lt;title&gt;Inicio | GOLDEN LUXE&lt;/title&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark sticky-top&quot;&gt;
+ &lt;div class=&quot;container&quot;&gt;
+  &lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;✦ GOLDEN LUXE&lt;/a&gt;
+  &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mainNav&quot; aria-controls=&quot;mainNav&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Abrir navegación&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;mainNav&quot;&gt;
+   &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;local.html&quot;&gt;El local&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;carta.html&quot;&gt;Carta&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;musica.html&quot;&gt;Música indie&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;nochevieja.html&quot;&gt;Nochevieja&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt;&lt;/li&gt;
+   &lt;/ul&gt;
+   &lt;a class=&quot;btn btn-gold btn-sm ms-lg-3 mt-2 mt-lg-0&quot; href=&quot;reservas.html&quot;&gt;RESERVAR&lt;/a&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/nav&gt;
+&lt;header class=&quot;hero&quot;&gt;&lt;div class=&quot;container py-5&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-lg-8&quot;&gt;
+ &lt;div class=&quot;eyebrow mb-3&quot;&gt;31 DICIEMBRE · 22:00 — 04:00&lt;/div&gt;
+ &lt;h1&gt;THE GOLDEN&lt;br&gt;NEW YEAR&lt;/h1&gt;&lt;div class=&quot;gold-line ms-0&quot;&gt;&lt;/div&gt;
+ &lt;p class=&quot;lead fs-5&quot;&gt;Una Nochevieja diferente: luces cálidas, detalles dorados, una carta especial y una banda sonora indie para despedir el año como se merece.&lt;/p&gt;
+ &lt;a href=&quot;reservas.html&quot; class=&quot;btn btn-gold me-2 mt-3&quot;&gt;RESERVAR MI PLAZA&lt;/a&gt;&lt;a href=&quot;nochevieja.html&quot; class=&quot;btn btn-outline-gold mt-3&quot;&gt;DESCUBRIR LA FIESTA&lt;/a&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;section text-center&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;BIENVENIDOS A GOLDEN LUXE&lt;/div&gt;&lt;h2 class=&quot;section-title mt-2&quot;&gt;El brillo de una noche única&lt;/h2&gt;&lt;div class=&quot;gold-line&quot;&gt;&lt;/div&gt;
+ &lt;p class=&quot;section-sub mb-5&quot;&gt;Un bar con personalidad propia: elegancia sin rigidez, ambiente acogedor y música que invita a quedarse. El negro y el dorado crean el escenario perfecto para recibir el nuevo año.&lt;/p&gt;
+ &lt;div class=&quot;row g-4&quot;&gt;
+  &lt;div class=&quot;col-md-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Luces de una celebración&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;h3&gt;Una noche especial&lt;/h3&gt;&lt;p&gt;Una celebración cuidada de principio a fin, desde la bienvenida hasta el último tema.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+  &lt;div class=&quot;col-md-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Pista iluminada&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;h3&gt;Indie en la pista&lt;/h3&gt;&lt;p&gt;Guitarras, himnos generacionales y canciones para cantar en grupo.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+  &lt;div class=&quot;col-md-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Interior acogedor de un bar&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;h3&gt;Un lugar para todos&lt;/h3&gt;&lt;p&gt;Barra, pista y zona lounge para cambiar de ritmo cuando te apetezca.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section section-dark&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row align-items-center g-5&quot;&gt;&lt;div class=&quot;col-lg-6&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=1000&amp;q=85&quot; class=&quot;img-fluid rounded-3 shadow&quot; alt=&quot;Mesa decorada para una celebración&quot;&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-6&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;EL MOMENTO SE ACERCA&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;La cuenta atrás ya ha empezado&lt;/h2&gt;&lt;p class=&quot;text-secondary&quot;&gt;El 31 de diciembre nos reunimos para cerrar una etapa y estrenar otra. Consulta el programa y descubre todo lo que hemos preparado.&lt;/p&gt;
+ &lt;div class=&quot;countdown-wrap mt-4&quot;&gt;&lt;div class=&quot;eyebrow mb-3&quot;&gt;FALTAN PARA NOCHEVIEJA&lt;/div&gt;&lt;div id=&quot;countdown&quot; class=&quot;countdown&quot; aria-live=&quot;polite&quot;&gt;&lt;div&gt;&lt;strong id=&quot;days&quot;&gt;--&lt;/strong&gt;&lt;span&gt;DÍAS&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong id=&quot;hours&quot;&gt;--&lt;/strong&gt;&lt;span&gt;HORAS&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong id=&quot;minutes&quot;&gt;--&lt;/strong&gt;&lt;span&gt;MIN&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong id=&quot;seconds&quot;&gt;--&lt;/strong&gt;&lt;span&gt;SEG&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;p id=&quot;countdown-note&quot; class=&quot;small text-secondary mt-3 mb-0&quot;&gt;Hasta el comienzo de la fiesta · 31/12 a las 22:00&lt;/p&gt;&lt;/div&gt;
+ &lt;a href=&quot;nochevieja.html&quot; class=&quot;btn btn-outline-gold mt-4&quot;&gt;VER EL PROGRAMA&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section text-center&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;PREPARA TU NOCHE&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Todo lo que necesitas, en un solo lugar&lt;/h2&gt;&lt;p class=&quot;section-sub mb-4&quot;&gt;Conoce el espacio, echa un vistazo a la carta y encuentra el sonido que pondrá ritmo al cambio de año.&lt;/p&gt;&lt;div class=&quot;d-flex flex-wrap justify-content-center gap-2&quot;&gt;&lt;a class=&quot;btn btn-gold&quot; href=&quot;local.html&quot;&gt;EL LOCAL&lt;/a&gt;&lt;a class=&quot;btn btn-outline-gold&quot; href=&quot;carta.html&quot;&gt;LA CARTA&lt;/a&gt;&lt;a class=&quot;btn btn-outline-gold&quot; href=&quot;musica.html&quot;&gt;MÚSICA INDIE&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row gy-3 align-items-center&quot;&gt;
+ &lt;div class=&quot;col-md-5&quot;&gt;&lt;div class=&quot;brand gold-text&quot;&gt;GOLDEN LUXE&lt;/div&gt;&lt;small&gt;Una noche para recordar · Especial Nochevieja&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;p class=&quot;mb-1&quot;&gt;31 de diciembre · 22:00 – 04:00&lt;/p&gt;&lt;small&gt;Celebración de fin de año&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-3 text-md-end&quot;&gt;&lt;a href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt; · &lt;a href=&quot;musica.html&quot;&gt;Música&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;hr&gt;&lt;p class=&quot;text-center small mb-0&quot;&gt;© 2026 GOLDEN LUXE · The Golden New Year&lt;/p&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></details><details><summary>local.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;GOLDEN LUXE: celebración especial de Nochevieja con estética dorada y música indie.&quot;&gt;
+&lt;title&gt;El local | GOLDEN LUXE&lt;/title&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark sticky-top&quot;&gt;
+ &lt;div class=&quot;container&quot;&gt;
+  &lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;✦ GOLDEN LUXE&lt;/a&gt;
+  &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mainNav&quot; aria-controls=&quot;mainNav&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Abrir navegación&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;mainNav&quot;&gt;
+   &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;local.html&quot;&gt;El local&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;carta.html&quot;&gt;Carta&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;musica.html&quot;&gt;Música indie&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;nochevieja.html&quot;&gt;Nochevieja&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt;&lt;/li&gt;
+   &lt;/ul&gt;
+   &lt;a class=&quot;btn btn-gold btn-sm ms-lg-3 mt-2 mt-lg-0&quot; href=&quot;reservas.html&quot;&gt;RESERVAR&lt;/a&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/nav&gt;
+&lt;header class=&quot;hero-small text-center&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;DESCUBRE NUESTRO ESPACIO&lt;/div&gt;&lt;h1 class=&quot;section-title display-2&quot;&gt;El lugar donde brilla la noche&lt;/h1&gt;&lt;p class=&quot;lead mx-auto&quot;&gt;Un refugio urbano con estética elegante, espíritu indie y rincones para cada momento.&lt;/p&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row align-items-center g-5&quot;&gt;&lt;div class=&quot;col-lg-6&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=1100&amp;q=85&quot; class=&quot;img-fluid rounded-3&quot; alt=&quot;Interior de un bar con iluminación cálida&quot;&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-6&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;NUESTRO CONCEPTO&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Un ambiente con personalidad&lt;/h2&gt;&lt;p class=&quot;text-secondary&quot;&gt;GOLDEN LUXE mezcla la elegancia de los tonos negros y dorados con una atmósfera cercana. La iluminación indirecta, los materiales cálidos y la selección musical crean un espacio con carácter propio.&lt;/p&gt;&lt;p class=&quot;text-secondary&quot;&gt;Puedes venir a bailar, charlar tranquilamente o disfrutar de la noche desde un rincón más relajado.&lt;/p&gt;&lt;a href=&quot;carta.html&quot; class=&quot;btn btn-gold mt-2&quot;&gt;DESCUBRIR LA CARTA&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section section-dark&quot;&gt;&lt;div class=&quot;container text-center&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;CADA RINCÓN TIENE SU ENCANTO&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Nuestros espacios&lt;/h2&gt;&lt;div class=&quot;gold-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;row g-4 mt-2&quot;&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;article class=&quot;gold-card&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Pista de baile iluminada&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;h3&gt;Pista central&lt;/h3&gt;&lt;p&gt;El corazón de la fiesta: luces, ritmo y canciones para cantar a pleno pulmón.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;article class=&quot;gold-card&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Barra del establecimiento&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;h3&gt;Barra GOLD&lt;/h3&gt;&lt;p&gt;Un punto de encuentro donde descubrir bebidas refrescantes y sabores especiales.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;article class=&quot;gold-card&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Zona de mesas para conversar&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;h3&gt;Zona lounge&lt;/h3&gt;&lt;p&gt;Mesas y asientos para conversar, descansar y disfrutar de la compañía.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row g-4 text-center&quot;&gt;&lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;stat&quot;&gt;22:00&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Apertura&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;stat&quot;&gt;04:00&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Cierre&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;stat&quot;&gt;3&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Zonas principales&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-6 col-md-3&quot;&gt;&lt;div class=&quot;stat&quot;&gt;31/12&lt;/div&gt;&lt;div class=&quot;stat-label&quot;&gt;Nochevieja&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row gy-3 align-items-center&quot;&gt;
+ &lt;div class=&quot;col-md-5&quot;&gt;&lt;div class=&quot;brand gold-text&quot;&gt;GOLDEN LUXE&lt;/div&gt;&lt;small&gt;Una noche para recordar · Especial Nochevieja&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;p class=&quot;mb-1&quot;&gt;31 de diciembre · 22:00 – 04:00&lt;/p&gt;&lt;small&gt;Celebración de fin de año&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-3 text-md-end&quot;&gt;&lt;a href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt; · &lt;a href=&quot;musica.html&quot;&gt;Música&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;hr&gt;&lt;p class=&quot;text-center small mb-0&quot;&gt;© 2026 GOLDEN LUXE · The Golden New Year&lt;/p&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></details><details><summary>carta.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;GOLDEN LUXE: celebración especial de Nochevieja con estética dorada y música indie.&quot;&gt;
+&lt;title&gt;Carta | GOLDEN LUXE&lt;/title&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark sticky-top&quot;&gt;
+ &lt;div class=&quot;container&quot;&gt;
+  &lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;✦ GOLDEN LUXE&lt;/a&gt;
+  &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mainNav&quot; aria-controls=&quot;mainNav&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Abrir navegación&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;mainNav&quot;&gt;
+   &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;local.html&quot;&gt;El local&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;carta.html&quot;&gt;Carta&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;musica.html&quot;&gt;Música indie&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;nochevieja.html&quot;&gt;Nochevieja&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt;&lt;/li&gt;
+   &lt;/ul&gt;
+   &lt;a class=&quot;btn btn-gold btn-sm ms-lg-3 mt-2 mt-lg-0&quot; href=&quot;reservas.html&quot;&gt;RESERVAR&lt;/a&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/nav&gt;
+&lt;header class=&quot;hero-small text-center&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;SABORES PARA CELEBRAR&lt;/div&gt;&lt;h1 class=&quot;section-title display-2&quot;&gt;La carta GOLD&lt;/h1&gt;&lt;p class=&quot;lead mx-auto&quot;&gt;Bebidas sin alcohol y aperitivos para acompañar cada momento de la noche.&lt;/p&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;text-center mb-5&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;BEBIDAS DE AUTOR · 0,0%&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Mocktails de la casa&lt;/h2&gt;&lt;p class=&quot;section-sub&quot;&gt;Combinaciones refrescantes, equilibradas y con una presentación especial.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;row g-4&quot;&gt;
+ &lt;div class=&quot;col-md-6 col-lg-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1513558161293-cadae9c3ed74?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Bebida cítrica con hielo&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;span class=&quot;badge badge-gold mb-2&quot;&gt;CÍTRICO&lt;/span&gt;&lt;h3&gt;Golden Citrus&lt;/h3&gt;&lt;p&gt;Naranja natural, lima, limón, soda y un toque de sirope de vainilla. Fresco y luminoso.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6 col-lg-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Bebida roja con hielo&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;span class=&quot;badge badge-gold mb-2&quot;&gt;FRUTOS ROJOS&lt;/span&gt;&lt;h3&gt;Ruby Spark&lt;/h3&gt;&lt;p&gt;Frambuesa, fresa, lima y agua con gas. Un perfil afrutado con un final ligeramente ácido.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6 col-lg-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1536935338788846bb9981813?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Bebida tropical decorada&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;span class=&quot;badge badge-gold mb-2&quot;&gt;TROPICAL&lt;/span&gt;&lt;h3&gt;Midnight Gold&lt;/h3&gt;&lt;p&gt;Piña, mango, un toque de vainilla y hielo picado. Suave, aromático y tropical.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6 col-lg-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Limonada servida en vaso&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;span class=&quot;badge badge-gold mb-2&quot;&gt;REFRESCANTE&lt;/span&gt;&lt;h3&gt;Limonada Golden&lt;/h3&gt;&lt;p&gt;Limón exprimido, hierbabuena, agua fría y un punto de azúcar. Un clásico imprescindible.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6 col-lg-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1543255006-d6395b6f1171?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Bebida de color naranja&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;span class=&quot;badge badge-gold mb-2&quot;&gt;ESPECIADO&lt;/span&gt;&lt;h3&gt;Sunset Ginger&lt;/h3&gt;&lt;p&gt;Melocotón, naranja y ginger ale. Dulce, especiado y con burbuja ligera.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6 col-lg-4&quot;&gt;&lt;article class=&quot;gold-card h-100&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1513558161293-cadae9c3ed74?auto=format&amp;fit=crop&amp;w=900&amp;q=85&quot; class=&quot;w-100&quot; alt=&quot;Refresco con cítricos&quot;&gt;&lt;div class=&quot;card-body&quot;&gt;&lt;span class=&quot;badge badge-gold mb-2&quot;&gt;SIN AZÚCAR AÑADIDO&lt;/span&gt;&lt;h3&gt;Fresh Tonic&lt;/h3&gt;&lt;p&gt;Pepino, lima, romero y tónica sin azúcar. Herbal, limpio y muy refrescante.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section section-dark&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;text-center mb-5&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;PARA COMPARTIR&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Aperitivos y snacks&lt;/h2&gt;&lt;p class=&quot;section-sub&quot;&gt;Pequeños bocados pensados para poner en el centro de la mesa.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;row g-3&quot;&gt;
+ &lt;div class=&quot;col-md-6&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Tabla de quesos&lt;/h4&gt;&lt;p class=&quot;text-secondary mb-0&quot;&gt;Selección de quesos variados con uvas, frutos secos y pan crujiente.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Nachos GOLD&lt;/h4&gt;&lt;p class=&quot;text-secondary mb-0&quot;&gt;Nachos horneados con guacamole, pico de gallo y salsa de queso.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Mini bocados&lt;/h4&gt;&lt;p class=&quot;text-secondary mb-0&quot;&gt;Surtido de mini tostas, verduras asadas y bocaditos salados.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Patatas especiadas&lt;/h4&gt;&lt;p class=&quot;text-secondary mb-0&quot;&gt;Patatas crujientes con pimentón suave y salsa de yogur.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Hummus de la casa&lt;/h4&gt;&lt;p class=&quot;text-secondary mb-0&quot;&gt;Hummus cremoso con aceite de oliva, semillas y pan de pita.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Brownie de chocolate&lt;/h4&gt;&lt;p class=&quot;text-secondary mb-0&quot;&gt;Bizcocho de cacao con nueces y un toque de vainilla.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;div class=&quot;alert alert-gold mt-4&quot; role=&quot;note&quot;&gt;&lt;strong&gt;Alérgenos:&lt;/strong&gt; consulta al personal antes de pedir. La composición puede variar según disponibilidad.&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row gy-3 align-items-center&quot;&gt;
+ &lt;div class=&quot;col-md-5&quot;&gt;&lt;div class=&quot;brand gold-text&quot;&gt;GOLDEN LUXE&lt;/div&gt;&lt;small&gt;Una noche para recordar · Especial Nochevieja&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;p class=&quot;mb-1&quot;&gt;31 de diciembre · 22:00 – 04:00&lt;/p&gt;&lt;small&gt;Celebración de fin de año&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-3 text-md-end&quot;&gt;&lt;a href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt; · &lt;a href=&quot;musica.html&quot;&gt;Música&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;hr&gt;&lt;p class=&quot;text-center small mb-0&quot;&gt;© 2026 GOLDEN LUXE · The Golden New Year&lt;/p&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></details><details><summary>musica.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;GOLDEN LUXE: celebración especial de Nochevieja con estética dorada y música indie.&quot;&gt;
+&lt;title&gt;Música indie | GOLDEN LUXE&lt;/title&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark sticky-top&quot;&gt;
+ &lt;div class=&quot;container&quot;&gt;
+  &lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;✦ GOLDEN LUXE&lt;/a&gt;
+  &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mainNav&quot; aria-controls=&quot;mainNav&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Abrir navegación&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;mainNav&quot;&gt;
+   &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;local.html&quot;&gt;El local&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;carta.html&quot;&gt;Carta&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;musica.html&quot;&gt;Música indie&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;nochevieja.html&quot;&gt;Nochevieja&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt;&lt;/li&gt;
+   &lt;/ul&gt;
+   &lt;a class=&quot;btn btn-gold btn-sm ms-lg-3 mt-2 mt-lg-0&quot; href=&quot;reservas.html&quot;&gt;RESERVAR&lt;/a&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/nav&gt;
+&lt;header class=&quot;hero-small text-center&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;LA BANDA SONORA DE LA NOCHE&lt;/div&gt;&lt;h1 class=&quot;section-title display-2&quot;&gt;Indie all night&lt;/h1&gt;&lt;p class=&quot;lead mx-auto&quot;&gt;Guitarras, sintetizadores, estribillos enormes y canciones que convierten la pista en un coro.&lt;/p&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row align-items-center g-5&quot;&gt;&lt;div class=&quot;col-lg-5&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=1000&amp;q=85&quot; class=&quot;img-fluid rounded-3&quot; alt=&quot;Micrófono en un escenario iluminado&quot;&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-7&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;NUESTRO SONIDO&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Una noche con espíritu indie&lt;/h2&gt;&lt;p class=&quot;text-secondary&quot;&gt;La selección musical recorre el indie español e internacional: desde temas guitarreros para saltar hasta canciones melódicas para cantar con amigos. La idea es mantener una energía creciente sin perder la personalidad alternativa del local.&lt;/p&gt;&lt;div class=&quot;d-flex flex-wrap gap-2 mt-3&quot;&gt;&lt;span class=&quot;badge badge-gold&quot;&gt;Indie español&lt;/span&gt;&lt;span class=&quot;badge badge-gold&quot;&gt;Indie rock&lt;/span&gt;&lt;span class=&quot;badge badge-gold&quot;&gt;Britpop&lt;/span&gt;&lt;span class=&quot;badge badge-gold&quot;&gt;Indie pop&lt;/span&gt;&lt;span class=&quot;badge badge-gold&quot;&gt;Clásicos alternativos&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section section-dark&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;text-center mb-5&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;EL VIAJE MUSICAL&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;De la primera copa al último baile&lt;/h2&gt;&lt;p class=&quot;section-sub&quot;&gt;Una progresión pensada para acompañar cada parte de la celebración.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;row g-4&quot;&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;22:00 — 23:00&lt;/div&gt;&lt;h3 class=&quot;gold-text mt-2&quot;&gt;Warm-up indie&lt;/h3&gt;&lt;p class=&quot;text-secondary&quot;&gt;Sonidos suaves y melódicos para llegar, saludar y entrar en ambiente.&lt;/p&gt;&lt;small class=&quot;text-secondary&quot;&gt;Vetusta Morla · The xx · Love of Lesbian&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;23:00 — 00:30&lt;/div&gt;&lt;h3 class=&quot;gold-text mt-2&quot;&gt;Himnos para cantar&lt;/h3&gt;&lt;p class=&quot;text-secondary&quot;&gt;Sube la energía con estribillos conocidos y guitarras luminosas.&lt;/p&gt;&lt;small class=&quot;text-secondary&quot;&gt;Arctic Monkeys · Lori Meyers · The Killers&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;div class=&quot;gold-panel h-100&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;00:30 — 04:00&lt;/div&gt;&lt;h3 class=&quot;gold-text mt-2&quot;&gt;Indie dancefloor&lt;/h3&gt;&lt;p class=&quot;text-secondary&quot;&gt;Ritmo constante, electrónica alternativa y canciones para no abandonar la pista.&lt;/p&gt;&lt;small class=&quot;text-secondary&quot;&gt;Phoenix · Two Door Cinema Club · Foals&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;gold-panel text-center&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;TU CANCIÓN TAMBIÉN CUENTA&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;¿Qué tema no puede faltar?&lt;/h2&gt;&lt;p class=&quot;text-secondary&quot;&gt;Déjanos tu sugerencia en el formulario de reservas y la tendremos en cuenta para la selección musical.&lt;/p&gt;&lt;a href=&quot;reservas.html&quot; class=&quot;btn btn-gold&quot;&gt;SUGERIR UNA CANCIÓN&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row gy-3 align-items-center&quot;&gt;
+ &lt;div class=&quot;col-md-5&quot;&gt;&lt;div class=&quot;brand gold-text&quot;&gt;GOLDEN LUXE&lt;/div&gt;&lt;small&gt;Una noche para recordar · Especial Nochevieja&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;p class=&quot;mb-1&quot;&gt;31 de diciembre · 22:00 – 04:00&lt;/p&gt;&lt;small&gt;Celebración de fin de año&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-3 text-md-end&quot;&gt;&lt;a href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt; · &lt;a href=&quot;musica.html&quot;&gt;Música&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;hr&gt;&lt;p class=&quot;text-center small mb-0&quot;&gt;© 2026 GOLDEN LUXE · The Golden New Year&lt;/p&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></details><details><summary>nochevieja.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;GOLDEN LUXE: celebración especial de Nochevieja con estética dorada y música indie.&quot;&gt;
+&lt;title&gt;Nochevieja | GOLDEN LUXE&lt;/title&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark sticky-top&quot;&gt;
+ &lt;div class=&quot;container&quot;&gt;
+  &lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;✦ GOLDEN LUXE&lt;/a&gt;
+  &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mainNav&quot; aria-controls=&quot;mainNav&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Abrir navegación&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;mainNav&quot;&gt;
+   &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;local.html&quot;&gt;El local&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;carta.html&quot;&gt;Carta&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;musica.html&quot;&gt;Música indie&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;nochevieja.html&quot;&gt;Nochevieja&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt;&lt;/li&gt;
+   &lt;/ul&gt;
+   &lt;a class=&quot;btn btn-gold btn-sm ms-lg-3 mt-2 mt-lg-0&quot; href=&quot;reservas.html&quot;&gt;RESERVAR&lt;/a&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/nav&gt;
+&lt;header class=&quot;hero-small text-center&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;31 DE DICIEMBRE · DESDE LAS 22:00&lt;/div&gt;&lt;h1 class=&quot;section-title display-2&quot;&gt;La gran noche&lt;/h1&gt;&lt;p class=&quot;lead mx-auto&quot;&gt;Una cuenta atrás, un brindis sin alcohol y un comienzo lleno de posibilidades.&lt;/p&gt;&lt;a href=&quot;reservas.html&quot; class=&quot;btn btn-gold mt-3&quot;&gt;RESERVAR AHORA&lt;/a&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row g-5&quot;&gt;&lt;div class=&quot;col-lg-5&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;PROGRAMA DE LA NOCHE&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Cada hora, un momento&lt;/h2&gt;&lt;p class=&quot;text-secondary&quot;&gt;Una programación para que la noche tenga ritmo desde la llegada hasta el último baile.&lt;/p&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=1000&amp;q=85&quot; class=&quot;img-fluid rounded-3 mt-3&quot; alt=&quot;Público disfrutando de una fiesta&quot;&gt;&lt;/div&gt;&lt;div class=&quot;col-lg-7&quot;&gt;
+ &lt;div class=&quot;timeline-item&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;22:00 · APERTURA&lt;/div&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Bienvenida GOLD&lt;/h4&gt;&lt;p class=&quot;text-secondary&quot;&gt;Recepción, música ambiental y primer recorrido por el local.&lt;/p&gt;&lt;/div&gt;
+ &lt;div class=&quot;timeline-item&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;23:00 · INDIE PARTY&lt;/div&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Empieza la celebración&lt;/h4&gt;&lt;p class=&quot;text-secondary&quot;&gt;La selección indie sube el ritmo y la pista empieza a llenarse.&lt;/p&gt;&lt;/div&gt;
+ &lt;div class=&quot;timeline-item&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;23:50 · CUENTA ATRÁS&lt;/div&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Preparamos el brindis&lt;/h4&gt;&lt;p class=&quot;text-secondary&quot;&gt;Nos reunimos para vivir juntos los últimos minutos del año.&lt;/p&gt;&lt;/div&gt;
+ &lt;div class=&quot;timeline-item&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;00:00 · FELIZ AÑO NUEVO&lt;/div&gt;&lt;h4 class=&quot;gold-text&quot;&gt;El gran brindis&lt;/h4&gt;&lt;p class=&quot;text-secondary&quot;&gt;Celebramos la llegada del nuevo año con bebidas espumosas sin alcohol.&lt;/p&gt;&lt;/div&gt;
+ &lt;div class=&quot;timeline-item&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;00:15 · GOLDEN DANCEFLOOR&lt;/div&gt;&lt;h4 class=&quot;gold-text&quot;&gt;La fiesta continúa&lt;/h4&gt;&lt;p class=&quot;text-secondary&quot;&gt;Himnos indie, baile y energía hasta el cierre.&lt;/p&gt;&lt;/div&gt;
+ &lt;div class=&quot;timeline-item&quot;&gt;&lt;div class=&quot;timeline-time&quot;&gt;04:00 · DESPEDIDA&lt;/div&gt;&lt;h4 class=&quot;gold-text&quot;&gt;Hasta la próxima&lt;/h4&gt;&lt;p class=&quot;text-secondary&quot;&gt;Cerramos una noche inolvidable y damos la bienvenida al nuevo año.&lt;/p&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section section-dark&quot;&gt;&lt;div class=&quot;container text-center&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;DRESS CODE&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Un toque de brillo&lt;/h2&gt;&lt;p class=&quot;section-sub mb-4&quot;&gt;Te invitamos a venir con un detalle elegante, dorado o negro. Es solo una inspiración: lo importante es sentirte cómodo.&lt;/p&gt;&lt;div class=&quot;row g-3 photo-strip&quot;&gt;&lt;div class=&quot;col-4&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=700&amp;q=85&quot; alt=&quot;Decoración elegante&quot;&gt;&lt;/div&gt;&lt;div class=&quot;col-4&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=700&amp;q=85&quot; alt=&quot;Mesa decorada&quot;&gt;&lt;/div&gt;&lt;div class=&quot;col-4&quot;&gt;&lt;img src=&quot;https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=700&amp;q=85&quot; alt=&quot;Fiesta con luces&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row gy-3 align-items-center&quot;&gt;
+ &lt;div class=&quot;col-md-5&quot;&gt;&lt;div class=&quot;brand gold-text&quot;&gt;GOLDEN LUXE&lt;/div&gt;&lt;small&gt;Una noche para recordar · Especial Nochevieja&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;p class=&quot;mb-1&quot;&gt;31 de diciembre · 22:00 – 04:00&lt;/p&gt;&lt;small&gt;Celebración de fin de año&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-3 text-md-end&quot;&gt;&lt;a href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt; · &lt;a href=&quot;musica.html&quot;&gt;Música&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;hr&gt;&lt;p class=&quot;text-center small mb-0&quot;&gt;© 2026 GOLDEN LUXE · The Golden New Year&lt;/p&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></details><details><summary>reservas.html</summary><pre><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;GOLDEN LUXE: celebración especial de Nochevieja con estética dorada y música indie.&quot;&gt;
+&lt;title&gt;Reservas | GOLDEN LUXE&lt;/title&gt;
+&lt;link href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;&lt;/head&gt;&lt;body&gt;
+&lt;nav class=&quot;navbar navbar-expand-lg navbar-dark sticky-top&quot;&gt;
+ &lt;div class=&quot;container&quot;&gt;
+  &lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;✦ GOLDEN LUXE&lt;/a&gt;
+  &lt;button class=&quot;navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mainNav&quot; aria-controls=&quot;mainNav&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Abrir navegación&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;mainNav&quot;&gt;
+   &lt;ul class=&quot;navbar-nav ms-auto&quot;&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;index.html&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;local.html&quot;&gt;El local&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;carta.html&quot;&gt;Carta&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;musica.html&quot;&gt;Música indie&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;nochevieja.html&quot;&gt;Nochevieja&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt;&lt;/li&gt;
+   &lt;/ul&gt;
+   &lt;a class=&quot;btn btn-gold btn-sm ms-lg-3 mt-2 mt-lg-0&quot; href=&quot;reservas.html&quot;&gt;RESERVAR&lt;/a&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/nav&gt;
+&lt;header class=&quot;hero-small text-center&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;ASEGURA TU SITIO&lt;/div&gt;&lt;h1 class=&quot;section-title display-2&quot;&gt;Reserva tu noche&lt;/h1&gt;&lt;p class=&quot;lead mx-auto&quot;&gt;Celebra la llegada del nuevo año en GOLDEN LUXE.&lt;/p&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;section class=&quot;section&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row g-5&quot;&gt;&lt;div class=&quot;col-lg-7&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;SOLICITUD DE RESERVA&lt;/div&gt;&lt;h2 class=&quot;section-title mb-4&quot;&gt;Queremos contar contigo&lt;/h2&gt;
+&lt;form id=&quot;bookingForm&quot; class=&quot;needs-validation&quot; novalidate&gt;
+ &lt;div class=&quot;row g-3&quot;&gt;&lt;div class=&quot;col-md-6&quot;&gt;&lt;label for=&quot;nombre&quot; class=&quot;form-label&quot;&gt;Nombre&lt;/label&gt;&lt;input id=&quot;nombre&quot; name=&quot;nombre&quot; type=&quot;text&quot; class=&quot;form-control&quot; placeholder=&quot;Tu nombre&quot; required&gt;&lt;div class=&quot;invalid-feedback&quot;&gt;Escribe tu nombre.&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-md-6&quot;&gt;&lt;label for=&quot;apellidos&quot; class=&quot;form-label&quot;&gt;Apellidos&lt;/label&gt;&lt;input id=&quot;apellidos&quot; name=&quot;apellidos&quot; type=&quot;text&quot; class=&quot;form-control&quot; placeholder=&quot;Tus apellidos&quot; required&gt;&lt;div class=&quot;invalid-feedback&quot;&gt;Escribe tus apellidos.&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-6&quot;&gt;&lt;label for=&quot;email&quot; class=&quot;form-label&quot;&gt;Correo electrónico&lt;/label&gt;&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; class=&quot;form-control&quot; placeholder=&quot;nombre@ejemplo.com&quot; required&gt;&lt;div class=&quot;invalid-feedback&quot;&gt;Introduce un correo válido.&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;col-md-6&quot;&gt;&lt;label for=&quot;personas&quot; class=&quot;form-label&quot;&gt;Número de personas&lt;/label&gt;&lt;select id=&quot;personas&quot; name=&quot;personas&quot; class=&quot;form-select&quot; required&gt;&lt;option value=&quot;&quot;&gt;Elige una opción&lt;/option&gt;&lt;option&gt;1 persona&lt;/option&gt;&lt;option&gt;2 personas&lt;/option&gt;&lt;option&gt;3 personas&lt;/option&gt;&lt;option&gt;4 personas&lt;/option&gt;&lt;option&gt;5 o más personas&lt;/option&gt;&lt;/select&gt;&lt;div class=&quot;invalid-feedback&quot;&gt;Selecciona el tamaño del grupo.&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-12&quot;&gt;&lt;label for=&quot;cancion&quot; class=&quot;form-label&quot;&gt;Una canción indie que no puede faltar (opcional)&lt;/label&gt;&lt;input id=&quot;cancion&quot; name=&quot;cancion&quot; type=&quot;text&quot; class=&quot;form-control&quot; placeholder=&quot;Artista — canción&quot;&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-12&quot;&gt;&lt;label for=&quot;comentarios&quot; class=&quot;form-label&quot;&gt;Comentarios&lt;/label&gt;&lt;textarea id=&quot;comentarios&quot; name=&quot;comentarios&quot; class=&quot;form-control&quot; rows=&quot;4&quot; placeholder=&quot;Cuéntanos cualquier detalle que debamos tener en cuenta...&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-12&quot;&gt;&lt;div class=&quot;form-check&quot;&gt;&lt;input class=&quot;form-check-input&quot; type=&quot;checkbox&quot; required id=&quot;ok&quot;&gt;&lt;label class=&quot;form-check-label text-secondary&quot; for=&quot;ok&quot;&gt;He revisado la información de la fiesta.&lt;/label&gt;&lt;div class=&quot;invalid-feedback&quot;&gt;Debes marcar esta casilla.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-12&quot;&gt;&lt;button class=&quot;btn btn-gold&quot; type=&quot;submit&quot;&gt;ENVIAR SOLICITUD&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/form&gt;
+ &lt;div id=&quot;formMessage&quot; class=&quot;alert alert-gold mt-4 d-none&quot; role=&quot;status&quot;&gt;Formulario validado. Esta versión estática no envía los datos: para recibir solicitudes reales hay que conectarla a un servicio o servidor.&lt;/div&gt;
+ &lt;/div&gt;&lt;div class=&quot;col-lg-5&quot;&gt;&lt;div class=&quot;gold-panel mb-4&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;DATOS DE LA CELEBRACIÓN&lt;/div&gt;&lt;h3 class=&quot;gold-text&quot;&gt;Nochevieja GOLD&lt;/h3&gt;&lt;div class=&quot;info-row&quot;&gt;&lt;span&gt;Fecha&lt;/span&gt;&lt;strong&gt;31 de diciembre&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;info-row&quot;&gt;&lt;span&gt;Horario&lt;/span&gt;&lt;strong&gt;22:00 — 04:00&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;info-row&quot;&gt;&lt;span&gt;Estilo musical&lt;/span&gt;&lt;strong&gt;Indie · Alternativo&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;info-row&quot;&gt;&lt;span&gt;Ambiente&lt;/span&gt;&lt;strong&gt;Elegante y cercano&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;gold-panel&quot;&gt;&lt;h3 class=&quot;gold-text&quot;&gt;Antes de venir&lt;/h3&gt;&lt;p class=&quot;text-secondary&quot;&gt;Consulta el programa, descubre la carta y prepara tu canción favorita para la pista.&lt;/p&gt;&lt;a href=&quot;nochevieja.html&quot; class=&quot;btn btn-outline-gold&quot;&gt;VER EL PROGRAMA&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;section section-dark&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;text-center mb-5&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;PREGUNTAS FRECUENTES&lt;/div&gt;&lt;h2 class=&quot;section-title&quot;&gt;Antes de venir&lt;/h2&gt;&lt;/div&gt;&lt;div class=&quot;accordion&quot; id=&quot;faq&quot;&gt;
+ &lt;div class=&quot;accordion-item&quot;&gt;&lt;h2 class=&quot;accordion-header&quot;&gt;&lt;button class=&quot;accordion-button&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#q1&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;q1&quot;&gt;¿A qué hora comienza la fiesta?&lt;/button&gt;&lt;/h2&gt;&lt;div id=&quot;q1&quot; class=&quot;accordion-collapse collapse show&quot; data-bs-parent=&quot;#faq&quot;&gt;&lt;div class=&quot;accordion-body&quot;&gt;La apertura está prevista para las 22:00 del 31 de diciembre.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;accordion-item&quot;&gt;&lt;h2 class=&quot;accordion-header&quot;&gt;&lt;button class=&quot;accordion-button collapsed&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#q2&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;q2&quot;&gt;¿Hay que seguir algún código de vestimenta?&lt;/button&gt;&lt;/h2&gt;&lt;div id=&quot;q2&quot; class=&quot;accordion-collapse collapse&quot; data-bs-parent=&quot;#faq&quot;&gt;&lt;div class=&quot;accordion-body&quot;&gt;El estilo recomendado es elegante, con algún detalle negro o dorado. Es una sugerencia, no una obligación.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;accordion-item&quot;&gt;&lt;h2 class=&quot;accordion-header&quot;&gt;&lt;button class=&quot;accordion-button collapsed&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#q3&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;q3&quot;&gt;¿Puedo sugerir una canción?&lt;/button&gt;&lt;/h2&gt;&lt;div id=&quot;q3&quot; class=&quot;accordion-collapse collapse&quot; data-bs-parent=&quot;#faq&quot;&gt;&lt;div class=&quot;accordion-body&quot;&gt;Sí. Puedes escribir tu propuesta en el formulario de reserva.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;footer&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;row gy-3 align-items-center&quot;&gt;
+ &lt;div class=&quot;col-md-5&quot;&gt;&lt;div class=&quot;brand gold-text&quot;&gt;GOLDEN LUXE&lt;/div&gt;&lt;small&gt;Una noche para recordar · Especial Nochevieja&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-4&quot;&gt;&lt;p class=&quot;mb-1&quot;&gt;31 de diciembre · 22:00 – 04:00&lt;/p&gt;&lt;small&gt;Celebración de fin de año&lt;/small&gt;&lt;/div&gt;
+ &lt;div class=&quot;col-md-3 text-md-end&quot;&gt;&lt;a href=&quot;reservas.html&quot;&gt;Reservas&lt;/a&gt; · &lt;a href=&quot;musica.html&quot;&gt;Música&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;hr&gt;&lt;p class=&quot;text-center small mb-0&quot;&gt;© 2026 GOLDEN LUXE · The Golden New Year&lt;/p&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;</code></pre></details></main></body></html>
