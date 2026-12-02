@@ -44,13 +44,21 @@
  <div class="col-md-4"><p class="mb-1">31 de diciembre · 22:00 – 04:00</p><small>Celebración de fin de año</small></div>
  <div class="col-md-3 text-md-end"><a href="reservas.html">Reservas</a> · <a href="musica.html">Música</a></div>
 </div><hr><p class="text-center small mb-0">© 2026 GOLDEN LUXE · The Golden New Year</p></div></footer>
- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script> document.addEventListener("DOMContentLoaded", function () {
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+(function () {
   function updateCountdown() {
-    const daysEl = document.getElementById("days");
-    const hoursEl = document.getElementById("hours");
-    const minutesEl = document.getElementById("minutes");
-    const secondsEl = document.getElementById("seconds");
+    const days = document.getElementById("days");
+    const hours = document.getElementById("hours");
+    const minutes = document.getElementById("minutes");
+    const seconds = document.getElementById("seconds");
+
+    if (!days || !hours || !minutes || !seconds) {
+      console.error("No se encuentran los elementos de la cuenta atrás");
+      return;
+    }
 
     const now = new Date();
     let target = new Date(now.getFullYear(), 11, 31, 22, 0, 0);
@@ -59,25 +67,18 @@
       target = new Date(now.getFullYear() + 1, 11, 31, 22, 0, 0);
     }
 
-    const difference = target.getTime() - now.getTime();
+    const remaining = target - now;
 
-    daysEl.textContent = Math.floor(difference / 86400000);
-    hoursEl.textContent = Math.floor(difference / 3600000) % 24;
-    minutesEl.textContent = Math.floor(difference / 60000) % 60;
-    secondsEl.textContent = Math.floor(difference / 1000) % 60;
+    days.textContent = Math.floor(remaining / 86400000);
+    hours.textContent = Math.floor(remaining / 3600000) % 24;
+    minutes.textContent = Math.floor(remaining / 60000) % 60;
+    seconds.textContent = Math.floor(remaining / 1000) % 60;
   }
 
   updateCountdown();
-  setInterval(updateCountdown, 1000);
-});
+  window.setInterval(updateCountdown, 1000);
+})();
 </script>
 </body>
 </html>
 
-
-</body>
-</html>
-
-
-
-</body></html>
