@@ -46,36 +46,43 @@
 </div><hr><p class="text-center small mb-0">© 2026 GOLDEN LUXE · The Golden New Year</p></div></footer>
  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+<script>
+document.addEventListener("DOMContentLoaded", function () {
   function updateCountdown() {
-    const dEl = document.getElementById('cd-days');
-    const hEl = document.getElementById('cd-hours');
-    const mEl = document.getElementById('cd-mins');
-    const sEl = document.getElementById('cd-secs');
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
 
-    if (!dEl || !hEl || !mEl || !sEl) return;
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
     const now = new Date();
-    let year = now.getFullYear();
-    let target = new Date(year, 11, 31, 22, 0, 0);
+    let target = new Date(now.getFullYear(), 11, 31, 22, 0, 0);
+
     if (now >= target) {
-      target = new Date(year + 1, 11, 31, 22, 0, 0);
+      target = new Date(now.getFullYear() + 1, 11, 31, 22, 0, 0);
     }
 
-    const diff = target - now;
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / 1000 / 60) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
+    const difference = target - now;
 
-    dEl.textContent = String(days).padStart(2, '0');
-    hEl.textContent = String(hours).padStart(2, '0');
-    mEl.textContent = String(mins).padStart(2, '0');
-    sEl.textContent = String(secs).padStart(2, '0');
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
+
+    daysEl.textContent = String(days).padStart(2, "0");
+    hoursEl.textContent = String(hours).padStart(2, "0");
+    minutesEl.textContent = String(minutes).padStart(2, "0");
+    secondsEl.textContent = String(seconds).padStart(2, "0");
   }
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
 });
+</script>
+</body>
+</html>
+
+
 
 </body></html>
